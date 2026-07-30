@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.thesis.extractor.controller.MainController"
+      spacing="10" styleClass="root">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <ToolBar>
+        <Button text="Выбрать файлы" onAction="#onSelectFiles"/>
+        <Label text="Титульный лист:"/>
+        <ComboBox fx:id="cbStrategy" prefWidth="230"/>
+        <Separator orientation="VERTICAL"/>
+        <CheckBox fx:id="chkUseLlm" text="Заполнять нейросетью"/>
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="btnDownloadModel" text="Загрузить модель" onAction="#onDownloadModel"/>
+        <Button fx:id="btnProcess" text="Обработать" onAction="#onProcess"
+                style="-fx-base: #4CAF50;"/>
+        <Button fx:id="btnExportCsv" text="Экспорт CSV" onAction="#onExportCsv"/>
+        <Button fx:id="btnExportXlsx" text="Экспорт XLSX" onAction="#onExportXlsx"/>
+    </ToolBar>
+
+    <Label fx:id="lblSelection" text="Файлы не выбраны" style="-fx-text-fill: #666;"/>
+    <Label fx:id="lblStatus" text="Готово"/>
+
+    <TableView fx:id="tableResults" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFile" text="Файл" prefWidth="220"/>
+            <TableColumn fx:id="colTitle" text="Название работы" prefWidth="330"/>
+            <TableColumn fx:id="colAuthor" text="Автор" prefWidth="170"/>
+            <TableColumn fx:id="colSupervisor" text="Научный руководитель" prefWidth="170"/>
+            <TableColumn fx:id="colPosition" text="Должность руководителя" prefWidth="200"/>
+            <TableColumn fx:id="colStatus" text="Статус" prefWidth="90"/>
+            <TableColumn fx:id="colMethod" text="Метод" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <ProgressBar fx:id="progressBar" prefWidth="Infinity" progress="0"/>
+</VBox>

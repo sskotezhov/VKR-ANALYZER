@@ -1,0 +1,10 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+.table-row-cell:success {
+    -fx-background-color: #e8f5e9;
+}
+.table-row-cell:error {
+    -fx-background-color: #ffebee;
+}
